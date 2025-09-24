@@ -1,0 +1,132 @@
+ 
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #7cb342;
+            --accent-color: #ffa000;
+            --light-bg: #f8f9fa;
+            --dark-bg: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7f9;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 12px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            border: none;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid #eaeaea;
+            font-weight: 600;
+            color: var(--dark-bg);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-normal { background-color: #4caf50; }
+        .status-warning { background-color: #ff9800; }
+        .status-critical { background-color: #f44336; }
+        
+        .risk-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .risk-high { background-color: #ffebee; color: #c62828; }
+        .risk-medium { background-color: #fff8e1; color: #f57f17; }
+        .risk-low { background-color: #e8f5e9; color: #2e7d32; }
+        
+        .sensor-value {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .zone-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .zone-card.active {
+            border: 2px solid var(--accent-color);
+            background-color: #fffde7;
+        }
+        
+        .alert-card {
+            border-left: 4px solid;
+        }
+        
+        .alert-critical { border-left-color: #f44336; }
+        .alert-warning { border-left-color: #ff9800; }
+        .alert-info { border-left-color: #2196f3; }
+        
+        #map { 
+            height: 400px; 
+            border-radius: 10px;
+            z-index: 1;
+        }
+        
+        .legend {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+        }
+        
+        .refresh-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 1000;
+            background: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+        
+        .dashboard-filter {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    

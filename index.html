@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora AI- Live Crop Monitoring</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+<body>
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1><i class="fas fa-seedling me-2"></i> Nexora AI</h1>
+                    <p class="mb-0">Live Crop Monitoring & Analytics</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="btn-group">
+                        <button class="btn btn-outline-light"><i class="fas fa-download me-1"></i> Export Report</button>
+                        <button class="btn btn-outline-light"><i class="fas fa-cog me-1"></i> Settings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Dashboard Filters -->
+        <div class="dashboard-filter">
+            <div class="row">
+                <div class="col-md-3 mb-2">
+                    <label class="form-label">Select Farm</label>
+                    <select class="form-select">
+                        <option selected>Main Field (120 acres)</option>
+                        <option>North Field (80 acres)</option>
+                        <option>South Field (65 acres)</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label">Time Range</label>
+                    <select class="form-select">
+                        <option selected>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                        <option>Last 3 Months</option>
+                        <option>Custom Range</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label">Crop Type</label>
+                    <select class="form-select">
+                        <option selected>Corn</option>
+                        <option>Wheat</option>
+                        <option>Soybean</option>
+                        <option>Cotton</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label">Data Overlay</label>
+                    <select class="form-select">
+                        <option selected>NDVI</option>
+                        <option>Soil Moisture</option>
+                        <option>Temperature</option>
+                        <option>Growth Stage</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Overview Cards -->
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-cloud-rain fa-2x text-primary mb-2"></i>
+                        <h5>Soil Moisture</h5>
+                        <div class="sensor-value">32%</div>
+                        <div><span class="status-indicator status-normal"></span> Optimal</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-thermometer-half fa-2x text-warning mb-2"></i>
+                        <h5>Temperature</h5>
+                        <div class="sensor-value">24°C</div>
+                        <div><span class="status-indicator status-normal"></span> Normal</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-seedling fa-2x text-success mb-2"></i>
+                        <h5>NDVI Index</h5>
+                        <div class="sensor-value">0.62</div>
+                        <div><span class="status-indicator status-warning"></span> Moderate</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-exclamation-triangle fa-2x text-danger mb-2"></i>
+                        <h5>Alerts</h5>
+                        <div class="sensor-value">3</div>
+                        <div>Require Attention</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Row -->
+        <div class="row">
+            <!-- Left Column -->
+            <div class="col-md-8">
+                <!-- Satellite Imagery -->
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Satellite Imagery (NDVI Overlay)</span>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="liveUpdateSwitch" checked>
+                            <label class="form-check-label" for="liveUpdateSwitch">Live Update</label>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="position-relative">
+                            <div class="refresh-button" id="refreshSatellite">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <img id="satelliteImg" src="https://via.placeholder.com/800x400?text=Satellite+NDVI+Image" 
+                                 class="img-fluid rounded" alt="Satellite Imagery">
+                        </div>
+                        <div class="mt-2 d-flex justify-content-between">
+                            <small class="text-muted"><i class="fas fa-info-circle me-1"></i> Live satellite data integrated with IoT sensor readings</small>
+                            <div>
+                                <span class="badge bg-success me-1">Healthy</span>
+                                <span class="badge bg-warning me-1">Moderate</span>
+                                <span class="badge bg-danger">Stressed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trend Chart -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        Temporal Trend Analysis
+                    </div>
+                    <div class="card-body">
+                        <canvas id="trendChart" height="250"></canvas>
+                    </div>
+                </div>
+
+                <!-- Map Section -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        Field Health & Risk Zones
+                    </div>
+                    <div class="card-body">
+                        <div id="map"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-md-4">
+                <!-- Anomaly Alerts -->
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="fas fa-exclamation-triangle me-1 text-danger"></i> Anomaly Alerts</span>
+                        <span class="badge bg-danger">3 New</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="alert-card alert-critical p-3 mb-2">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="mb-1">Pest Detected</h6>
+                                <small>2 hours ago</small>
+                            </div>
+                            <p class="mb-1">Unusual pest activity detected in Zone A</p>
+                            <small class="text-muted">Recommended action: Apply pesticide treatment</small>
+                        </div>
+                        <div class="alert-card alert-warning p-3 mb-2">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="mb-1">Low Soil Moisture</h6>
+                                <small>5 hours ago</small>
+                            </div>
+                            <p class="mb-1">Soil moisture below optimal levels in Zone B</p>
+                            <small class="text-muted">Recommended action: Initiate irrigation</small>
+                        </div>
+                        <div class="alert-card alert-info p-3">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="mb-1">Growth Irregularity</h6>
+                                <small>Yesterday</small>
+                            </div>
+                            <p class="mb-1">Uneven growth pattern detected in NE quadrant</p>
+                            <small class="text-muted">Schedule drone inspection</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soil Insights -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-vial me-1"></i> Soil Condition Summary
+                    </div>
+                    <div class="card-body">
+                        <div class="zone-card mb-3 p-3 rounded active" data-zone="Zone A">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">Zone A</h6>
+                                <span class="risk-badge risk-high">High Risk</span>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-4">
+                                    <small>pH: <strong>6.5</strong></small>
+                                </div>
+                                <div class="col-4">
+                                    <small>Moisture: <strong>32%</strong></small>
+                                </div>
+                                <div class="col-4">
+                                    <small>N: <strong>Adequate</strong></small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="zone-card mb-3 p-3 rounded" data-zone="Zone B">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">Zone B</h6>
+                                <span class="risk-badge risk-medium">Medium Risk</span>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-4">
+                                    <small>pH: <strong>5.8</strong></small>
+                                </div>
+                                <div class="col-4">
+                                    <small>Moisture: <strong>28%</strong></small>
+                                </div>
+                                <div class="col-4">
+                                    <small>N: <strong>Low</strong></small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="zone-card p-3 rounded" data-zone="Zone C">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">Zone C</h6>
+                                <span class="risk-badge risk-low">Low Risk</span>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-4">
+                                    <small>pH: <strong>6.2</strong></small>
+                                </div>
+                                <div class="col-4">
+                                    <small>Moisture: <strong>35%</strong></small>
+                                </div>
+                                <div class="col-4">
+                                    <small>N: <strong>Adequate</strong></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather Forecast -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-cloud-sun me-1"></i> Weather Forecast
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h4 class="mb-0">24°C</h4>
+                                <small>Sunny</small>
+                            </div>
+                            <i class="fas fa-sun fa-2x text-warning"></i>
+                        </div>
+                        <div class="row text-center">
+                            <div class="col">
+                                <small>Today</small>
+                                <div><i class="fas fa-sun text-warning"></i></div>
+                                <div>26°C</div>
+                            </div>
+                            <div class="col">
+                                <small>Wed</small>
+                                <div><i class="fas fa-cloud-sun text-secondary"></i></div>
+                                <div>24°C</div>
+                            </div>
+                            <div class="col">
+                                <small>Thu</small>
+                                <div><i class="fas fa-cloud-rain text-primary"></i></div>
+                                <div>21°C</div>
+                            </div>
+                            <div class="col">
+                                <small>Fri</small>
+                                <div><i class="fas fa-cloud text-secondary"></i></div>
+                                <div>23°C</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
